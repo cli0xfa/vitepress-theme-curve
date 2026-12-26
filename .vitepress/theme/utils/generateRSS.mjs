@@ -20,9 +20,8 @@ export const createRssFile = async (config, themeConfig) => {
     link: hostLink,
     language: "zh",
     generator: siteMeta.author.name,
-    image: hostLink + siteMeta.author.cover,
-    favicon: hostLink + siteMeta.logo,
-    copyright: `Copyright © ${themeConfig.since.slice(0, 4)} ${siteMeta.author.name}`,
+    favicon: siteMeta.author.cover,
+    copyright: `Copyright © 2020-present ${siteMeta.author.name}`,
     updated: new Date(),
   });
   // 加载文章
@@ -53,6 +52,7 @@ export const createRssFile = async (config, themeConfig) => {
       author: [
         {
           name: siteMeta.author.name,
+          email: siteMeta.author.email,
           link: siteMeta.author.link,
         },
       ],

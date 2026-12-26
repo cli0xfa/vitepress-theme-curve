@@ -33,7 +33,7 @@
           </div>
           <div class="all-menu">
             <div
-              v-if="clickedType === 'normal' && theme.postData.length"
+              v-if="clickedType === 'normal'"
               class="btn"
               @click="router.go(shufflePost(theme.postData))"
             >
@@ -140,8 +140,15 @@
           </div>
           <!-- 通用菜单 -->
           <div class="all-menu general">
-            <div class="btn" @click="router.go('/pages/about')">
-              <span class="name">关于 Yuan</span>
+            <!-- 版权协议 -->
+            <div class="btn" @click="router.go('/pages/cc')">
+              <i class="iconfont icon-accessible"></i>
+              <span class="name">版权协议</span>
+            </div>
+            <!-- 隐私政策 -->
+            <div class="btn" @click="router.go('/pages/privacy')">
+              <i class="iconfont icon-privacy"></i>
+              <span class="name">隐私政策</span>
             </div>
           </div>
           <div class="all-menu general">

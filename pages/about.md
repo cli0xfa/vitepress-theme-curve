@@ -1,5 +1,5 @@
 ---
-title: 关于 Yuan
+title: 关于本站
 aside: false
 ---
 

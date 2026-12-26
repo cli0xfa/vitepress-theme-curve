@@ -22,7 +22,7 @@
     </template>
   </main>
   <!-- 页脚 -->
-  <FooterLink v-if="isPostPage && !page.isNotFound" v-show="!loadingStatus" />
+  <FooterLink v-show="!loadingStatus" :showBar="isPostPage && !page.isNotFound" />
   <Footer v-show="!loadingStatus" />
   <!-- 悬浮菜单 -->
   <Teleport to="body">

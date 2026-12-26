@@ -9,19 +9,28 @@
           <div v-show="store.mobileMenuShow" class="menu-content s-card">
             <!-- 关闭按钮 -->
             <div class="close-control" @click="store.changeShowStatus('mobileMenuShow')">
-              <span aria-label="关闭">×</span>
+              <i class="iconfont icon-close"></i>
             </div>
             <!-- 菜单 -->
             <div class="menu-list">
               <div v-for="(item, index) in nav" :key="index" class="menu-item">
-                <a class="link-title" :href="item.link" @click.prevent="pageJump(item.link)">
-                  {{ item.text }}
-                </a>
+                <span class="link-title"> {{ item.text }}</span>
+                <div v-if="item.items" class="link-child">
+                  <div
+                    v-for="(child, childIndex) in item.items"
+                    :key="childIndex"
+                    class="link-child-btn"
+                    @click="pageJump(child.link)"
+                  >
+                    <i v-if="child.icon" :class="`iconfont icon-${child.icon}`" />
+                    <span class="name">{{ child.text }}</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <hr v-if="Object.keys(tagsData).length" />
+            <hr />
             <!-- 标签 -->
-            <div v-if="Object.keys(tagsData).length" class="tags-list menu-item">
+            <div class="tags-list menu-item">
               <span class="link-title"> 标签</span>
               <div class="link-child">
                 <div
