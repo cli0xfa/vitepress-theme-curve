@@ -2,21 +2,9 @@
   <footer id="main-footer" class="main-footer">
     <div class="footer-content">
       <div class="copyright">
-        <span class="time">@ 2019 - {{ thisYear }} By </span>
+        <span class="time">© {{ thisYear }} </span>
         <a :href="theme.siteMeta.author.link" class="author link" target="_blank">
           {{ theme.siteMeta.author.name }}
-        </a>
-        <a class="icp link" href="https://beian.miit.gov.cn/" target="_blank">
-          <i class="iconfont icon-safe" />
-          {{ theme.icp }}
-        </a>
-        <a
-          class="upyun link"
-          href="https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral"
-          target="_blank"
-        >
-          <i class="iconfont icon-upyun" />
-          又拍云
         </a>
       </div>
       <div class="meta">
@@ -25,21 +13,10 @@
           <span class="name">VitePress</span>
         </a>
         <a class="theme link" href="https://github.com/imsyy/vitepress-theme-curve" target="_blank">
-          <span class="name">主题</span>
+          <span class="name">Curve 主题</span>
         </a>
-        <a class="rss link" href="https://uanxa.com/rss.xml" target="_blank">
-          <i class="iconfont icon-rss" />
-          <span class="name">订阅</span>
-        </a>
-        <a
-          class="cc link"
-          href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
-          target="_blank"
-        >
-          <i class="iconfont icon-line" />
-          <i class="iconfont icon-by-line" />
-          <i class="iconfont icon-nc-line" />
-          <i class="iconfont icon-nd-line" />
+        <a class="rss link" href="/rss.xml" target="_blank">
+          <span class="name">RSS 订阅</span>
         </a>
       </div>
     </div>
@@ -108,20 +85,7 @@ onBeforeUnmount(() => {
     color: var(--main-font-color);
     line-height: 1;
     min-height: 32px;
-    .copyright {
-      .icp {
-        .iconfont {
-          font-size: 20px;
-          opacity: 0.6;
-        }
-      }
-      .upyun {
-        .iconfont {
-          font-size: 20px;
-          font-weight: normal;
-        }
-      }
-    }
+    .copyright { display: flex; align-items: center; }
     .meta {
       display: flex;
       flex-direction: row;
@@ -139,12 +103,6 @@ onBeforeUnmount(() => {
         .iconfont {
           font-weight: normal;
           margin-right: 6px;
-        }
-      }
-      .cc {
-        .iconfont {
-          margin: 0 2px;
-          font-weight: normal;
         }
       }
     }
@@ -179,18 +137,8 @@ onBeforeUnmount(() => {
     }
     @media (max-width: 768px) {
       font-size: 14px;
-      .meta {
-        display: none;
-      }
-    }
-    @media (max-width: 420px) {
-      .copyright {
-        .icp {
-          .iconfont {
-            display: none;
-          }
-        }
-      }
+      justify-content: center;
+      .meta { flex-wrap: wrap; justify-content: center; }
     }
   }
 }

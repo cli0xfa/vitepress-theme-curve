@@ -4,71 +4,29 @@
       <div class="nav-all">
         <!-- 导航栏左侧 -->
         <div class="left-nav">
-          <div class="more-menu nav-btn" title="更多内容">
-            <i class="iconfont icon-menu" />
-            <div class="more-card s-card">
-              <div v-for="(item, index) in theme.navMore" :key="index" class="more-item">
-                <span class="more-name">{{ item.name }}</span>
-                <div class="more-list">
-                  <a
-                    v-for="(link, i) in item.list"
-                    :key="i"
-                    :href="link.url"
-                    class="more-link"
-                    target="_blank"
-                  >
-                    <img class="link-icon" :src="link.icon" :alt="link.name" />
-                    <span class="link-name">{{ link.name }}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="site-name" @click="router.go('/')">
+          <a class="site-name" href="/">
+            <img :src="theme.siteMeta.logo" alt="" width="32" height="32" />
             {{ site.title }}
-          </div>
+          </a>
         </div>
         <!-- 导航栏菜单 -->
         <div class="nav-center">
           <div class="site-menu">
-            <div v-for="(item, index) in theme.nav" :key="index" class="menu-item">
-              <span class="link-btn"> {{ item.text }}</span>
-              <div v-if="item.items" class="link-child">
-                <span
-                  v-for="(child, childIndex) in item.items"
-                  :key="childIndex"
-                  class="link-child-btn"
-                  @click="router.go(child.link)"
-                >
-                  <i v-if="child.icon" :class="`iconfont icon-${child.icon}`" />
-                  {{ child.text }}
-                </span>
-              </div>
-            </div>
+            <a v-for="item in theme.nav" :key="item.link" :href="item.link" class="menu-item">
+              <span class="link-btn">{{ item.text }}</span>
+            </a>
           </div>
           <span class="site-title" @click="smoothScrolling">
-            {{ (frontmatter.home ? site.description : page.title) || site.description }}
+            {{ (frontmatter.layout === "home" ? site.title : page.title) || site.description }}
           </span>
         </div>
         <div class="right-nav">
-          <!-- 开往 -->
-          <a
-            class="menu-btn nav-btn travellings"
-            title="开往-友链接力"
-            href="https://www.travellings.cn/go.html"
-            target="_blank"
-          >
-            <i class="iconfont icon-subway"></i>
+          <a class="menu-btn nav-btn external" :href="theme.siteMeta.author.link" target="_blank" aria-label="GitHub">
+            GitHub
           </a>
-          <!-- 随机文章 -->
-          <div
-            class="menu-btn nav-btn"
-            title="随机前往一篇文章"
-            @click="router.go(shufflePost(theme.postData))"
-          >
-            <i class="iconfont icon-shuffle"></i>
-          </div>
-          <!-- 搜索 -->
+          <a class="menu-btn nav-btn external" href="/rss.xml" target="_blank" aria-label="RSS">
+            RSS
+          </a>
           <div
             v-if="theme.search.enable"
             class="menu-btn nav-btn"
@@ -84,7 +42,7 @@
             title="打开中控台"
             @click="store.changeShowStatus('controlShow')"
           >
-            <i class="iconfont icon-dashboard" />
+            <span aria-hidden="true">⚙</span>
           </div>
           <!-- 返回顶部 -->
           <div
@@ -102,17 +60,17 @@
                   {{ scrollData.percentage <= 90 ? scrollData.percentage : "返回顶部" }}
                 </span>
               </Transition>
-              <i class="iconfont icon-up"></i>
+              <span class="icon-up">↑</span>
             </div>
           </div>
           <!-- 移动端菜单 -->
-          <div
+          <button
             class="menu-btn nav-btn mobile"
             title="打开菜单"
             @click="store.changeShowStatus('mobileMenuShow')"
           >
-            <i class="iconfont icon-toc" />
-          </div>
+            菜单
+          </button>
         </div>
       </div>
     </nav>
@@ -128,9 +86,8 @@
 <script setup>
 import { storeToRefs } from "pinia";
 import { mainStore } from "@/store";
-import { smoothScrolling, shufflePost } from "@/utils/helper";
+import { smoothScrolling } from "@/utils/helper";
 
-const router = useRouter();
 const store = mainStore();
 const { scrollData } = storeToRefs(store);
 const { site, theme, frontmatter, page } = useData();
@@ -152,13 +109,14 @@ const { site, theme, frontmatter, page } = useData();
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 60px;
     background-color: var(--main-card-background);
     transition:
       background-color 0.3s,
       backdrop-filter 0.3s;
     &::after {
+      pointer-events: none;
       content: "";
       position: absolute;
       height: 1px;
@@ -208,117 +166,14 @@ const { site, theme, frontmatter, page } = useData();
       flex-direction: row;
       align-items: center;
       min-width: 200px;
-      .more-menu {
-        position: relative;
-        margin-right: 4px;
-        @media (max-width: 512px) {
-          display: none;
-        }
-        .more-card {
-          position: absolute;
-          left: 0;
-          top: 46px;
-          opacity: 0;
-          visibility: hidden;
-          transform-origin: left top;
-          transform: scale(0.8) translateY(-5px);
-          .more-item {
-            margin-top: 0.8rem;
-            &:first-child {
-              margin-top: 0;
-            }
-            .more-name {
-              font-size: 14px;
-              display: inline-block;
-              color: var(--main-font-second-color);
-              margin-bottom: 0.6rem;
-            }
-            .more-list {
-              display: grid;
-              gap: 0.8rem;
-              grid-template-columns: 1fr 1fr;
-              .more-link {
-                display: flex;
-                align-items: center;
-                width: 150px;
-                padding: 6px 8px;
-                border-radius: 8px;
-                .link-icon {
-                  width: 24px;
-                  height: 24px;
-                  border-radius: 50%;
-                  margin-right: 8px;
-                }
-                &:hover {
-                  color: var(--main-card-background);
-                  background-color: var(--main-color);
-                }
-              }
-            }
-          }
-          &::after {
-            content: "";
-            position: absolute;
-            top: -20px;
-            left: 0;
-            width: 100%;
-            height: 30px;
-            z-index: 1;
-          }
-          &:hover {
-            border-color: var(--main-color);
-          }
-        }
-        &:hover {
-          .more-card {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            visibility: visible;
-          }
-        }
-      }
       .site-name {
-        position: relative;
         display: flex;
         align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        font-weight: bold;
-        height: 34px;
-        padding: 0 6px;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 700;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        transition: transform 0.3s;
-        cursor: pointer;
-        &::after {
-          content: "\e032";
-          font-family: "iconfont";
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          color: var(--main-card-background);
-          background-color: var(--main-color);
-          font-size: 22px;
-          border-radius: 25px;
-          opacity: 0;
-          transition: opacity 0.3s;
-        }
-        @media (min-width: 768px) {
-          &:hover {
-            &::after {
-              opacity: 1;
-            }
-          }
-          &:active {
-            transform: scale(0.95);
-          }
-        }
+        img { border-radius: 50%; }
       }
     }
     .nav-center {
@@ -366,95 +221,9 @@ const { site, theme, frontmatter, page } = useData();
               color 0.3s,
               background-color 0.3s;
           }
-          .link-child {
-            position: absolute;
-            top: 35px;
-            margin-top: 8px;
-            padding: 6px 2px;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: var(--main-card-background);
-            border: 1px solid var(--main-color);
-            box-shadow: 0 8px 12px -3px var(--main-color-bg);
-            border-radius: 50px;
-            transform: translateY(-10px) scale(0.8);
-            opacity: 0;
-            visibility: hidden;
-            transition:
-              opacity 0.3s,
-              visibility 0.3s,
-              transform 0.3s;
-            &::before {
-              content: "";
-              position: absolute;
-              top: -14px;
-              left: 0;
-              width: 100%;
-              height: 20px;
-            }
-            .link-child-btn {
-              display: flex;
-              align-items: center;
-              border-radius: 100px;
-              margin: 0 4px;
-              padding: 0.6rem 0.8rem;
-              white-space: nowrap;
-              transition:
-                color 0.3s,
-                padding 0.3s,
-                background-color 0.3s,
-                box-shadow 0.3s;
-              .iconfont {
-                margin-right: 8px;
-                font-size: 20px;
-                transition: color 0.3s;
-              }
-              &:hover {
-                color: var(--main-card-background);
-                background-color: var(--main-color);
-                box-shadow: 0 8px 12px -3px var(--main-color-bg);
-                padding: 0.6rem 1rem;
-                .iconfont {
-                  color: var(--main-card-background);
-                }
-              }
-            }
-          }
-          &:first-child {
-            .link-child {
-              &::after {
-                content: "";
-                position: absolute;
-                top: -60px;
-                left: 0;
-                width: 50%;
-                height: 60px;
-              }
-            }
-          }
-          &:last-child {
-            .link-child {
-              &::after {
-                content: "";
-                position: absolute;
-                top: -60px;
-                right: 0;
-                width: 50%;
-                height: 60px;
-              }
-            }
-          }
-          &:hover {
-            .link-btn {
-              color: var(--main-card-background);
-              background-color: var(--main-color);
-            }
-            .link-child {
-              transform: translateY(0) scale(1);
-              opacity: 1;
-              visibility: visible;
-            }
+          &:hover .link-btn {
+            color: var(--main-card-background);
+            background-color: var(--main-color);
           }
         }
       }
@@ -516,7 +285,17 @@ const { site, theme, frontmatter, page } = useData();
       min-width: 200px;
       .menu-btn {
         margin-left: 0.5rem;
+        &.external, &.mobile {
+          width: auto;
+          padding: 0 8px;
+          font-size: 14px;
+          font-weight: 600;
+          &:hover { color: var(--main-card-background); }
+        }
         &.mobile {
+          background: transparent;
+          border: 0;
+          color: inherit;
           display: none;
         }
         @media (max-width: 768px) {
@@ -605,25 +384,22 @@ const { site, theme, frontmatter, page } = useData();
       display: flex;
       flex-direction: row;
       justify-content: space-between;
-      padding: 1rem 1.5rem;
+      padding: 0 1rem;
       .left-nav,
       .right-nav {
         min-width: auto;
       }
       .nav-center {
-        // display: none;
-        position: absolute;
-        top: 0;
-        left: 0;
-        background-color: var(--main-card-background);
-        border-bottom: 1px solid var(--main-card-border);
-        z-index: 100;
-        .site-title {
-          font-size: 15px;
-          height: auto;
-        }
+        display: none;
       }
     }
+  }
+  @media (max-width: 480px) {
+    .nav-all .right-nav .menu-btn { margin-left: 0; padding: 0 6px; }
+    .nav-all .left-nav .site-name { font-size: 16px; gap: 6px; }
+  }
+  @media (max-width: 359px) {
+    .nav-all .left-nav .site-name img { display: none; }
   }
   .nav-btn {
     display: flex;

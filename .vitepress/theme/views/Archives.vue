@@ -4,6 +4,7 @@
       <h1 class="name">文章</h1>
       <sup v-if="theme.postData?.length" class="num">{{ theme.postData.length }}</sup>
     </div>
+    <p v-if="!theme.postData.length">第一篇文章还在酝酿中。</p>
     <div class="archives-list">
       <div v-for="(year, index) in theme.archivesData.year" :key="index" class="year-list">
         <span class="year">{{ year }}</span>

@@ -1,11 +1,14 @@
 <!-- 首页 -->
 <template>
   <div class="home">
-    <Banner v-if="showHeader" :height="store.bannerType" />
+    <HomeIntro v-if="showHeader" />
     <div class="home-content">
-      <div class="posts-content">
-        <!-- 分类总览 -->
-        <TypeBar :type="showTags ? 'tags' : 'categories'" />
+      <div class="posts-content" :class="{ 's-card': !postData.length }">
+        <TypeBar v-if="showCategories || showTags" :type="showTags ? 'tags' : 'categories'" />
+        <h2 v-else>最近文章</h2>
+        <p v-if="!postData.length" class="empty-note">
+          第一篇文章还在酝酿中。<a href="/rss.xml" target="_blank">通过 RSS 订阅更新 ↗</a>
+        </p>
         <!-- 文章列表 -->
         <PostList :listData="postData" />
         <!-- 分页 -->
@@ -24,7 +27,8 @@
         />
       </div>
       <!-- 侧边栏 -->
-      <Aside />
+      <NowCard v-if="showHeader" />
+      <Aside v-else />
     </div>
   </div>
 </template>
@@ -87,7 +91,6 @@ const getCurrentPage = () => {
 // 根据页数计算列表数据
 const postData = computed(() => {
   const page = getCurrentPage();
-  console.log("当前页数：", page);
   let data = null;
   // 分类数据
   if (props.showCategories) {
@@ -135,21 +138,22 @@ watch(
     display: flex;
     flex-direction: row;
     .posts-content {
-      width: calc(100% - 300px);
-      transition: width 0.3s;
+      flex: 1;
+      min-width: 0;
+      h2 { margin: 0 0 18px; font-size: 23px; }
+      .empty-note { color: var(--main-font-second-color); line-height: 2; }
+      a { color: var(--main-color); }
     }
-    .main-aside {
-      width: 300px;
-      padding-left: 1rem;
-    }
-    @media (max-width: 1200px) {
-      .posts-content {
-        width: 100%;
-      }
-      .main-aside {
-        display: none;
-      }
+    gap: 1.5rem;
+    align-items: flex-start;
+    .posts-content.s-card { padding: 26px; }
+    .main-aside { width: 300px; }
+    @media (max-width: 800px) {
+      flex-direction: column;
+      .main-aside { display: none; }
+      .posts-content { width: 100%; }
     }
   }
+  &:has(.intro) { max-width: 1110px; margin: 0 auto; }
 }
 </style>
